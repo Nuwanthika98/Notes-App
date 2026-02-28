@@ -21,13 +21,19 @@ export class NotesService {
     return await note.save();
   }
 
-  async findAll() {
-    const notes = await this.noteModel.find().populate('user').exec();
+  async findAll(userId: string) {
+    const notes = await this.noteModel.find({ user: userId }).populate('user').exec();
     return notes;
   }
 
-  async findOne(id: string) {
+  async findOne(id: string, userId: string) {
     const note = await this.noteModel.findById(id).exec();
+    if (!note) {
+      throw new Error('Note not found');
+    };
+    if (note.user.toString() !== userId) {
+      throw new Error('Unauthorized access to this note');
+    };
     return note;
   }
 

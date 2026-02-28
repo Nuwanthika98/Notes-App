@@ -18,13 +18,18 @@ export class NotesController {
   }
 
   @Get()
-  findAll() { 
-    return this.notesService.findAll();
+  findAll(
+    @Req() req
+  ) { 
+    return this.notesService.findAll(req.user.userId);
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.notesService.findOne(id);
+  findOne(
+    @Param('id') id: string,
+    @Req() req
+  ) {
+    return this.notesService.findOne(id, req.user.userId);
   }
 
   @Patch(':id')
